@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  
+  <polygon points="32,2 60,18 60,46 32,62 4,46 4,18" fill="#141c26" stroke="#36475c" stroke-width="3" />
+  
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#7093b5" font-family="monospace" font-weight="bold" font-size="28">&lt;/&gt;</text>
+</svg>

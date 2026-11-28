@@ -44,3 +44,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
 });
+
+let isTicking = false;
+
+  const updateActiveNav = () => {
+    let currentSectionId = 'about';
+    const scrollPosition = window.scrollY + 150;
+
+    sections.forEach((section) => {
+      if (scrollPosition >= section.offsetTop) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle(
+        'active',
+        link.getAttribute('href') === `#${currentSectionId}`
+      );
+    });
+
+    isTicking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!isTicking) {
+        window.requestAnimationFrame(updateActiveNav);
+        isTicking = true;
+      }
+    },
+    { passive: true }
+  );
